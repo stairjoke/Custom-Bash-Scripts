@@ -1,16 +1,30 @@
 #!/bin/bash
 
+# Default language for audio and subtitles
+AUDIO_LANG="deu"
+SUBTITLE_LANG="deu"
+
+# Parse command-line arguments
+while [[ "$#" -gt 0 ]]; do
+    case $1 in
+        -audio-lang) AUDIO_LANG="$2"; shift ;;
+        -subtitle-lang) SUBTITLE_LANG="$2"; shift ;;
+        *) FILENAME="$1" ;;
+    esac
+    shift
+done
+
 # Check if a filename is provided
-if [ -z "$1" ]; then
-    echo "Usage: custommpeg <filename>"
-    echo "Example: custommpeg input"
+if [ -z "$FILENAME" ]; then
+    echo "Usage: custommpeg <filename> [-audio-lang language] [-subtitle-lang language]"
+    echo "Example: custommpeg input -audio-lang deu -subtitle-lang deu"
     exit 1
 fi
 
 # Define input and output files
-INPUT_MKV="${1}.mkv"
-INPUT_SRT="${1}.srt"
-OUTPUT_MP4="${1}.mp4"
+INPUT_MKV="${FILENAME}.mkv"
+INPUT_SRT="${FILENAME}.srt"
+OUTPUT_MP4="${FILENAME}.mp4"
 
 # Check if input MKV file exists
 if [ ! -f "$INPUT_MKV" ]; then
@@ -27,7 +41,7 @@ if [ -f "$INPUT_SRT" ]; then
            -c:a aac -b:a 192k \
            -c:s mov_text \
            -map 0:v -map 0:a -map 1:s \
-           -metadata:s:a:0 language=deu -metadata:s:s:0 language=deu \
+           -metadata:s:a:0 language="$AUDIO_LANG" -metadata:s:s:0 language="$SUBTITLE_LANG" \
            "$OUTPUT_MP4"
 else
     # Run ffmpeg without subtitles
@@ -36,7 +50,7 @@ else
            -tag:v hvc1 -pix_fmt yuv420p \
            -c:a aac -b:a 192k \
            -map 0:v -map 0:a \
-           -metadata:s:a:0 language=deu \
+           -metadata:s:a:0 language="$AUDIO_LANG" \
            "$OUTPUT_MP4"
 fi
 
