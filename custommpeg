@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# Check if a filename is provided
+if [ -z "$1" ]; then
+    echo "Usage: custommpeg <filename>"
+    echo "Example: custommpeg input"
+    exit 1
+fi
+
+# Define input and output files
+INPUT_MKV="${1}.mkv"
+INPUT_SRT="${1}.srt"
+OUTPUT_MP4="${1}.mp4"
+
+# Check if input files exist
+if [ ! -f "$INPUT_MKV" ]; then
+    echo "Error: $INPUT_MKV not found!"
+    exit 1
+fi
+
+if [ ! -f "$INPUT_SRT" ]; then
+    echo "Error: $INPUT_SRT not found!"
+    exit 1
+fi
+
+# Run ffmpeg command
+ffmpeg -i "$INPUT_MKV" -i "$INPUT_SRT" \
+       -c:v libx265 -crf 28 -preset slow -x265-params profile=main \
+       -tag:v hvc1 -pix_fmt yuv420p -vf "scale=720:576,setsar=1" -r 25 \
+       -c:a aac -b:a 192k \
+       -c:s mov_text \
+       -map 0:v -map 0:a -map 1:s \
+       -metadata:s:a:0 language=deu -metadata:s:s:0 language=deu \
+       "$OUTPUT_MP4"
+
+# Check if ffmpeg succeeded
+if [ $? -eq 0 ]; then
+    echo "Conversion successful: $OUTPUT_MP4 created."
+else
+    echo "Conversion failed!"
+    exit 1
+fi
