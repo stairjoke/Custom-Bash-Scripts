@@ -56,4 +56,4 @@ echo 'export PATH="$HOME/Developer/Custom Bash Commands:$PATH"' >> ~/.zshrc && s
 
 ## Available scripts
 ### `cusommpeg filename [-audio-lang language -subtitle-lang language]`: Convert MKV and SRT files to HEVC MP4-files
-This command takes an MKV- and optionally an additional SRT-file, and converts them using `ffmpeg` into one MP4 file using HEVC (H.265).
+This command takes an MKV- and optionally an additional SRT-file, and converts them using `ffmpeg` into one MP4 file using HEVC (H.265). It will default to marking audio and subtitle tracks as German ("deu"), for English use "eng".
