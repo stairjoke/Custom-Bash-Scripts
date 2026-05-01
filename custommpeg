@@ -23,7 +23,7 @@ if [ -f "$INPUT_SRT" ]; then
     # Run ffmpeg with subtitles
     ffmpeg -i "$INPUT_MKV" -i "$INPUT_SRT" \
            -c:v libx265 -crf 28 -preset slow -x265-params profile=main \
-           -tag:v hvc1 -pix_fmt yuv420p -vf "scale=720:576,setsar=1" -r 25 \
+           -tag:v hvc1 -pix_fmt yuv420p \
            -c:a aac -b:a 192k \
            -c:s mov_text \
            -map 0:v -map 0:a -map 1:s \
@@ -33,7 +33,7 @@ else
     # Run ffmpeg without subtitles
     ffmpeg -i "$INPUT_MKV" \
            -c:v libx265 -crf 28 -preset slow -x265-params profile=main \
-           -tag:v hvc1 -pix_fmt yuv420p -vf "scale=720:576,setsar=1" -r 25 \
+           -tag:v hvc1 -pix_fmt yuv420p \
            -c:a aac -b:a 192k \
            -map 0:v -map 0:a \
            -metadata:s:a:0 language=deu \
