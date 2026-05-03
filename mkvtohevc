@@ -7,8 +7,8 @@ SUBTITLE_LANG="deu"
 # Parse command-line arguments
 while [[ "$#" -gt 0 ]]; do
     case $1 in
-        -audio-lang) AUDIO_LANG="$2"; shift ;;
-        -subtitle-lang) SUBTITLE_LANG="$2"; shift ;;
+        -audio-lang) AUDIO_LANG="$2"; shift; shift ;;
+        -subtitle-lang) SUBTITLE_LANG="$2"; shift; shift ;;
         *) FILENAME="$1" ;;
     esac
     shift
