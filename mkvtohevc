@@ -7,8 +7,8 @@ SUBTITLE_LANG="deu"
 # Parse command-line arguments
 while [[ "$#" -gt 0 ]]; do
     case $1 in
-        -audio-lang) AUDIO_LANG="$2"; shift; shift ;;
-        -subtitle-lang) SUBTITLE_LANG="$2"; shift; shift ;;
+        --alang) AUDIO_LANG="$2"; shift; shift ;;
+        --slang) SUBTITLE_LANG="$2"; shift; shift ;;
         *) FILENAME="$1" ;;
     esac
     shift
@@ -16,8 +16,8 @@ done
 
 # Check if a filename is provided
 if [ -z "$FILENAME" ]; then
-    echo "Usage: custommpeg <filename> [-audio-lang language] [-subtitle-lang language]"
-    echo "Example: custommpeg input -audio-lang deu -subtitle-lang deu"
+    echo "Usage: custommpeg <filename> [--alang language] [--slang language]"
+    echo "Example: custommpeg input --alang deu --slang deu"
     exit 1
 fi
 
